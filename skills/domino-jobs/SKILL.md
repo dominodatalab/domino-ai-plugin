@@ -16,6 +16,8 @@ Authentication: [domino-api-intro](../domino-api-intro/SKILL.md#authentication).
 
 A Job runs the Project's committed files, not the Workspace disk: in a DFS Project upload or sync new or changed scripts first (MCP `sync_local_file_to_domino` or **File Changes > Sync to Domino**); Git-based Projects: commit and push.
 
+Command: a file name plus arguments; commit scripts, never inline them ([why](./SCRIPT-PATTERNS.md#job-commands)).
+
 **UI**: **Jobs > Run**. **Command or File Name** with arguments (`train.py --epochs 100`), pick environment, revision and volume size, **Next**, pick the hardware tier, optionally a compute cluster ([domino-distributed-computing](../domino-distributed-computing/SKILL.md)) and per-asset snapshot pins, then start.
 
 **CLI**: `domino run <file> [args]` (`--wait` blocks, `--direct "<shell command>"`) from a logged-in CLI Project directory; setup and commands: [domino-cli](../domino-cli/SKILL.md).

@@ -14,6 +14,8 @@ notebook.ipynb                                            # executes the noteboo
 bash pipeline.sh                                          # shell wrapper (for spark-submit, nbconvert, ...)
 ```
 
+Keep the command short: a file name with arguments. Do not embed a long script in the command (`bash -c '...'`, `python -c '...'`, heredocs, chained pipelines). Put the logic in a file in the Project, commit it, and run that file. The Job records the command and the commit, so a committed script is versioned, reviewable and reproducible; an inline script lives only in the Job's metadata, has no history, and overflows the Jobs list and run details. Pass settings as arguments or environment variables.
+
 Any non-zero exit code marks the Job **Failed**. To treat a specific code (here `2`) as success, wrap the command so the wrapper's last status is what Domino sees:
 
 ```bash
